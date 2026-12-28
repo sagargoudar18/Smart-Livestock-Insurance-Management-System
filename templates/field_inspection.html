@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between"><h2>Field Inspection</h2><span class="badge {{ 'bg-success' if report and report.status == 'Submitted' else 'bg-secondary' }}">{{ report.status if report else 'New' }}</span></div>
+<div class="card mb-3"><div class="card-body"><h5>Claim {{ claim.claim_id }}</h5><p><strong>Farmer:</strong> {{ claim.farmer.user.name }} · {{ claim.farmer.user.mobile }}</p><p><strong>Address:</strong> {{ claim.farmer.address }}, {{ claim.farmer.village }}, {{ claim.farmer.district }}</p><p><strong>Claim GPS:</strong> {{ claim.latitude or '-' }}, {{ claim.longitude or '-' }}</p>{% if distance is not none %}<p><strong>Distance from registered location:</strong> {{ distance }} km</p>{% endif %}</div></div>
+<div class="card"><div class="card-body">
+<form method="post" enctype="multipart/form-data" class="row g-3">
+  <div class="col-md-12"><button class="btn btn-outline-success" type="button" id="inspectionGps">Capture verified visit GPS</button><input type="hidden" name="latitude" id="latitude" value="{{ report.latitude if report and report.latitude is not none else '' }}"><input type="hidden" name="longitude" id="longitude" value="{{ report.longitude if report and report.longitude is not none else '' }}"></div>
+  <div class="col-md-6 form-check ms-3"><input class="form-check-input" type="checkbox" name="animal_verified" id="animalVerified" {{ 'checked' if report and report.animal_verified }}><label class="form-check-label" for="animalVerified">Animal ID/animal present verified</label></div>
+  <div class="col-md-6 form-check"><input class="form-check-input" type="checkbox" name="identification_verified" id="identVerified" {{ 'checked' if report and report.identification_verified }}><label class="form-check-label" for="identVerified">Identification marks verified</label></div>
+  <div class="col-md-12"><label class="form-label">Health and physical findings</label><textarea class="form-control" name="health_findings">{{ report.health_findings if report else '' }}</textarea></div>
+  <div class="col-md-12"><label class="form-label">Veterinary remarks</label><textarea class="form-control" name="remarks">{{ report.remarks if report else '' }}</textarea></div>
+  <div class="col-md-12"><label class="form-label">Death verification observations (if applicable)</label><textarea class="form-control" name="death_observations">{{ report.death_observations if report else '' }}</textarea></div>
+  <div class="col-md-12"><label class="form-label">Photographs and supporting documents</label><input class="form-control" type="file" name="evidence" accept="image/*,.pdf,.doc,.docx" multiple></div>
+  <div class="col-12"><button class="btn btn-secondary" name="action" value="draft">Save Draft</button><button class="btn btn-success" name="action" value="submit">Submit Final Report</button></div>
+</form></div></div>
+{% endblock %}
+{% block scripts %}<script>document.getElementById('inspectionGps').onclick=()=>navigator.geolocation.getCurrentPosition(p=>{document.getElementById('latitude').value=p.coords.latitude;document.getElementById('longitude').value=p.coords.longitude;alert('Verified GPS captured.');},()=>alert('Location permission was not granted.')); </script>{% endblock %}

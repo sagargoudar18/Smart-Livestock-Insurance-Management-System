@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card"><div class="card-body"><h2>Submit Insurance Claim</h2>
+{% if applications|length == 0 %}<div class="alert alert-warning">Only approved insurance applications can submit claims. Demo application is already approved.</div>{% endif %}
+<form method="post" enctype="multipart/form-data" class="row g-3">
+  <div class="col-md-6"><label class="form-label">Approved insurance policy</label><select class="form-select" name="insurance_id" required>{% for application in applications %}<option value="{{ application.id }}">{{ application.policy_number }} — {{ application.animal.animal_id }}</option>{% endfor %}</select></div>
+  <div class="col-md-3"><label class="form-label">Incident date</label><input class="form-control" type="date" name="incident_date" required></div>
+  <div class="col-md-3"><label class="form-label">Claim type</label><select class="form-select" name="claim_type"><option>Accident</option><option>Illness</option><option>Death</option><option>Theft</option></select></div>
+  <div class="col-md-12"><label class="form-label">Incident description</label><textarea class="form-control" name="description" required></textarea></div>
+  <div class="col-md-4"><label class="form-label">Animal condition</label><input class="form-control" name="animal_condition"></div>
+  <div class="col-md-8"><label class="form-label">Incident location</label><input class="form-control" name="location"></div>
+  <input type="hidden" name="latitude" id="latitude"><input type="hidden" name="longitude" id="longitude">
+  <div class="col-md-12"><button class="btn btn-outline-success" type="button" id="claimGps">Capture incident GPS</button></div>
+  <div class="col-md-12"><label class="form-label">Supporting photographs or documents</label><input class="form-control" type="file" name="evidence" accept="image/*,.pdf,.doc,.docx" multiple></div>
+  <div class="col-12"><button class="btn btn-success">Submit Claim</button></div>
+</form></div></div>
+{% endblock %}
+{% block scripts %}<script>document.getElementById('claimGps').onclick=()=>navigator.geolocation.getCurrentPosition(p=>{document.getElementById('latitude').value=p.coords.latitude;document.getElementById('longitude').value=p.coords.longitude;alert('GPS captured.');},()=>alert('Location permission was not granted.')); </script>{% endblock %}

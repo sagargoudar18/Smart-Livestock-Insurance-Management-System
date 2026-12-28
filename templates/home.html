@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero p-5 rounded text-white mb-4">
+  <div class="text-center">
+    <h1 class="display-5 fw-bold">Protect Your Livestock. Protect Your Livelihood.</h1>
+    <p class="lead mb-0">Register animals, apply for insurance, submit claims and coordinate veterinary verification.</p>
+    {% if not current_user %}
+    <div class="hero-actions" aria-label="Account actions">
+      <a class="btn hero-action hero-action-primary" href="{{ url_for('farmer_register') }}">Register</a>
+      <a class="btn hero-action hero-action-secondary" href="{{ url_for('login') }}">Login</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+<div class="row g-4">
+  <div class="col-md-6"><h3>Government Information</h3>{% for scheme in schemes %}
+    <div class="card mb-2"><div class="card-body"><h5>{{ scheme.name }}</h5><p class="mb-0 text-muted">{{ scheme.category }}</p></div></div>
+  {% endfor %}</div>
+  <div class="col-md-6"><h3>Insurance Policies</h3>{% for policy in policies %}
+    <div class="card mb-2"><div class="card-body"><h5>{{ policy.name }}</h5><p class="mb-1">{{ policy.description }}</p><strong>Coverage: ₹{{ "{:,.0f}".format(policy.coverage_amount) }}</strong></div></div>
+  {% endfor %}</div>
+</div>
+{% endblock %}

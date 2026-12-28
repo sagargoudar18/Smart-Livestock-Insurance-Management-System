@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card"><div class="card-body"><h2>Subsidy Eligibility Checker</h2>
+<form method="post"><p>This screening does not invent benefit percentages or guaranteed eligibility.</p><button class="btn btn-success">Run Eligibility Screening</button></form>
+{% if result %}<hr><h4>Status: {{ result.status }}</h4><p>{{ result.message }}</p><ul><li>Category: {{ result.category }}</li><li>District: {{ result.district }}</li><li>Registered animals: {{ result.animal_count }}</li></ul>{% endif %}
+</div></div>
+{% endblock %}

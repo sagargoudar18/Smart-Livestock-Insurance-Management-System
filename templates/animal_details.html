@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card"><div class="card-body">
+  <h2>{{ animal.animal_id }}</h2>
+  <div class="row">
+    <div class="col-md-6"><dl class="row"><dt class="col-5">Type</dt><dd class="col-7">{{ animal.animal_type }}</dd><dt class="col-5">Breed</dt><dd class="col-7">{{ animal.breed or '-' }}</dd><dt class="col-5">Age</dt><dd class="col-7">{{ animal.age or '-' }}</dd><dt class="col-5">Gender</dt><dd class="col-7">{{ animal.gender or '-' }}</dd><dt class="col-5">Colour</dt><dd class="col-7">{{ animal.colour or '-' }}</dd><dt class="col-5">Identification marks</dt><dd class="col-7">{{ animal.identification_marks or '-' }}</dd></dl></div>
+    <div class="col-md-6">{% if animal.photograph %}<img class="img-fluid rounded" src="{{ url_for('uploaded_file', filename=animal.photograph) }}">{% else %}<div class="text-muted">No photograph uploaded.</div>{% endif %}</div>
+  </div>
+</div></div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card"><div class="card-body"><h2>Register Animal</h2>
+<form method="post" enctype="multipart/form-data" class="row g-3">
+  <div class="col-md-4"><label class="form-label">Animal type</label><select class="form-select" name="animal_type" required><option>Cow</option><option>Ox</option><option>Buffalo</option></select></div>
+  <div class="col-md-4"><label class="form-label">Breed</label><input class="form-control" name="breed"></div>
+  <div class="col-md-4"><label class="form-label">Age</label><input class="form-control" name="age" placeholder="Example: 4 years"></div>
+  <div class="col-md-4"><label class="form-label">Gender</label><select class="form-select" name="gender"><option>Female</option><option>Male</option></select></div>
+  <div class="col-md-4"><label class="form-label">Colour</label><input class="form-control" name="colour"></div>
+  <div class="col-md-4"><label class="form-label">Purchase date</label><input class="form-control" type="date" name="purchase_date"></div>
+  <div class="col-md-8"><label class="form-label">Identification marks</label><input class="form-control" name="identification_marks"></div>
+  <div class="col-md-4"><label class="form-label">Photograph</label><input class="form-control" type="file" name="photograph" accept="image/*"></div>
+  <div class="col-12"><label class="form-label">Health information</label><textarea class="form-control" name="health_information"></textarea></div>
+  <div class="col-12"><button class="btn btn-success">Generate Animal ID</button></div>
+</form></div></div>
+{% endblock %}

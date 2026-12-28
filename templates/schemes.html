@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Government Livestock Schemes</h2>
+<div class="alert alert-info">Programme benefits and subsidy rates must be confirmed on the official source. These entries are informational and do not represent guaranteed insurance subsidies.</div>
+{% for scheme in schemes %}<div class="card mb-3"><div class="card-body">
+  <h4>{{ scheme.name }}</h4><p class="text-muted">{{ scheme.department }} · {{ scheme.category }}</p>
+  <p>{{ scheme.description }}</p><dl class="row">
+  <dt class="col-md-3">Objectives</dt><dd class="col-md-9">{{ scheme.objectives }}</dd>
+  <dt class="col-md-3">Eligibility</dt><dd class="col-md-9">{{ scheme.eligibility }}</dd>
+  <dt class="col-md-3">Benefits</dt><dd class="col-md-9">{{ scheme.benefits }}</dd>
+  <dt class="col-md-3">Documents</dt><dd class="col-md-9">{{ scheme.documents }}</dd>
+  <dt class="col-md-3">Application</dt><dd class="col-md-9">{{ scheme.application_process }}</dd>
+  </dl>
+  <a class="btn btn-outline-primary btn-sm" target="_blank" href="{{ scheme.official_link }}">Official website</a>
+  <form method="post" action="{{ url_for('scheme_apply', scheme_id=scheme.id) }}" class="d-inline"><button class="btn btn-success btn-sm">Record Scheme Application</button></form>
+</div></div>{% endfor %}
+{% endblock %}

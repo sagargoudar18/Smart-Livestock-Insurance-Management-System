@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Farmer Dashboard</h2>
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card text-center p-3"><h3>{{ animals|length }}</h3>Registered Animals</div></div>
+  <div class="col-md-3"><div class="card text-center p-3"><h3>{{ applications|length }}</h3>Insurance Applications</div></div>
+  <div class="col-md-3"><div class="card text-center p-3"><h3>{{ claims|length }}</h3>Claims</div></div>
+  <div class="col-md-3"><div class="card text-center p-3"><h3>{{ unread_notifications }}</h3>Unread Notifications</div></div>
+</div>
+<div class="d-flex flex-wrap gap-2 mb-4">
+  <a class="btn btn-success" href="{{ url_for('animal_register') }}">Register Animal</a>
+  <a class="btn btn-success" href="{{ url_for('insurance_apply') }}">Apply for Insurance</a>
+  <a class="btn btn-success" href="{{ url_for('claim_new') }}">Submit Claim</a>
+  <a class="btn btn-outline-success" href="{{ url_for('schemes') }}">Government Schemes</a>
+  <a class="btn btn-outline-success" href="{{ url_for('subsidy') }}">Subsidy Eligibility</a>
+</div>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <h4>Animals</h4><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>Animal ID</th><th>Type</th><th>Breed</th><th>Status</th></tr></thead><tbody>
+    {% for animal in animals %}<tr><td><a href="{{ url_for('animal_details', animal_id=animal.id) }}">{{ animal.animal_id }}</a></td><td>{{ animal.animal_type }}</td><td>{{ animal.breed }}</td><td>Registered</td></tr>{% else %}<tr><td colspan="4">No animals registered.</td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+  <div class="col-lg-5">
+    <h4>Recent Claims</h4>{% for claim in claims %}
+      <div class="card mb-2"><div class="card-body"><a href="{{ url_for('claim_detail', claim_id=claim.id) }}" class="fw-bold">{{ claim.claim_id }}</a><div>{{ claim.status }}</div></div></div>
+    {% else %}<p>No claims submitted.</p>{% endfor %}
+  </div>
+</div>
+<hr>
+<h4>Notifications</h4>
+<form method="post" action="{{ url_for('read_notifications') }}" class="mb-2"><button class="btn btn-sm btn-outline-secondary">Mark all read</button></form>
+{% for notification in notifications %}<div class="alert {{ 'alert-light' if notification.read else 'alert-success' }} py-2">{{ notification.message }}</div>{% endfor %}
+{% endblock %}

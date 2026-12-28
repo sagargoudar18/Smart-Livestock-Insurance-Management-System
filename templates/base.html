@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Smart Livestock Insurance{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+    <div class="container">
+      <div class="navbar-header">
+        <button class="navbar-toggler me-2" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <a class="navbar-brand fw-bold" href="{{ url_for('home') }}">LivestockSure</a>
+        {% if current_user %}
+          <a class="navbar-profile mobile-profile ms-auto d-lg-none" href="{{ url_for('profile') }}" aria-label="My profile: {{ current_user.name }}" title="My profile">{% if current_user.profile_picture %}<img src="{{ url_for('uploaded_file', filename=current_user.profile_picture) }}" alt="">{% else %}{{ current_user.name[:1]|upper }}{% endif %}</a>
+        {% endif %}
+      </div>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          {% if current_user %}
+            {% if current_user.role == 'farmer' %}
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('farmer_dashboard') }}">Dashboard</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('schemes') }}">Schemes</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('claim_new') }}">New Claim</a></li>
+            {% elif current_user.role == 'doctor' %}
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('doctor_dashboard') }}">Dashboard</a></li>
+            {% else %}
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('admin_dashboard') }}">Dashboard</a></li>
+            {% endif %}
+            <li class="nav-item"><span class="nav-link">Notifications: {{ unread_notifications }}</span></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('logout') }}">Logout</a></li>
+          {% endif %}
+        </ul>
+      </div>
+      {% if current_user %}
+        <a class="navbar-profile desktop-profile d-none d-lg-flex ms-lg-2" href="{{ url_for('profile') }}" aria-label="My profile: {{ current_user.name }}" title="My profile">{% if current_user.profile_picture %}<img src="{{ url_for('uploaded_file', filename=current_user.profile_picture) }}" alt="">{% else %}{{ current_user.name[:1]|upper }}{% endif %}</a>
+      {% endif %}
+    </div>
+  </nav>
+  <main class="container py-4">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}{% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show">{{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+      {% endfor %}{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  {% block scripts %}{% endblock %}
+  {% if current_user and current_user.role == 'farmer' %}
+    <button id="krishi-toggle" class="krishi-toggle" type="button" aria-label="Open KrishiMitra AI chat" aria-expanded="false">✿</button>
+    <section id="krishi-panel" class="krishi-panel" aria-label="KrishiMitra AI assistant" hidden>
+      <header class="krishi-header">
+        <div><strong>KrishiMitra AI</strong><small>Your Smart Farmer Assistant</small></div>
+        <div class="d-flex align-items-center gap-2">
+          <select id="krishi-language" aria-label="Chat language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option></select>
+          <button id="krishi-close" type="button" aria-label="Close chat">×</button>
+        </div>
+      </header>
+      <div id="krishi-messages" class="krishi-messages" aria-live="polite"></div>
+      <div id="krishi-suggestions" class="krishi-suggestions"></div>
+      <form id="krishi-form" class="krishi-form">
+        <label class="krishi-attach" title="Attach a photo or support document">＋<input id="krishi-photo" type="file" accept="image/jpeg,image/png,.pdf,.doc,.docx" hidden></label>
+        <input id="krishi-input" autocomplete="off" maxlength="4000" placeholder="Ask KrishiMitra..." aria-label="Message">
+        <button id="krishi-send" type="submit" aria-label="Send message">➤</button>
+      </form>
+      <small id="krishi-file-name" class="krishi-file-name"></small>
+    </section>
+    <script src="{{ url_for('static', filename='krishimitra.js') }}" defer></script>
+  {% endif %}
+</body>
+</html>

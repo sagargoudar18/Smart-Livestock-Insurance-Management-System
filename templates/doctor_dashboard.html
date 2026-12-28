@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Veterinary Doctor Dashboard</h2>
+<div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>Claim ID</th><th>Farmer</th><th>Animal</th><th>Location</th><th>Status</th><th></th></tr></thead><tbody>
+{% for assignment in assignments %}<tr><td>{{ assignment.claim.claim_id }}</td><td>{{ assignment.claim.farmer.user.name }}<br><small>{{ assignment.claim.farmer.user.mobile }}</small></td><td>{{ assignment.claim.insurance.animal.animal_id }}<br>{{ assignment.claim.insurance.animal.animal_type }}</td><td>{{ assignment.claim.location or 'GPS evidence: ' ~ assignment.claim.latitude ~ ', ' ~ assignment.claim.longitude }}</td><td>{{ assignment.status }}</td><td><a class="btn btn-sm btn-success" href="{{ url_for('field_inspection', claim_id=assignment.claim.id) }}">Inspect</a></td></tr>{% else %}<tr><td colspan="6">No assigned claims.</td></tr>{% endfor %}
+</tbody></table></div>
+<h4 class="mt-4">Saved Drafts</h4>{% for report in drafts %}<a class="d-block" href="{{ url_for('field_inspection', claim_id=report.claim_id) }}">Draft for {{ report.claim.claim_id }}</a>{% else %}<p>No drafts saved.</p>{% endfor %}
+{% endblock %}

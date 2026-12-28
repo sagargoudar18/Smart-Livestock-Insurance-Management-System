@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center gap-3 mb-4">
+          <div class="profile-avatar">{% if user.profile_picture %}<img src="{{ url_for('uploaded_file', filename=user.profile_picture) }}" alt="Profile picture">{% else %}{{ user.name[:1]|upper }}{% endif %}</div>
+          <div>
+            <h2 class="mb-1">{{ user.name }}</h2>
+            <span class="badge text-bg-success">{{ user.role|title }}</span>
+          </div>
+        </div>
+        <form method="post" enctype="multipart/form-data" class="mb-4">
+          <label for="profile-picture" class="form-label">Profile picture</label>
+          <div class="d-flex flex-wrap gap-2">
+            <input id="profile-picture" class="form-control profile-picture-input" type="file" name="profile_picture" accept="image/jpeg,image/png" required>
+            <button class="btn btn-success">Upload picture</button>
+          </div>
+          <small class="form-text">JPG or PNG, up to 5 MB.</small>
+        </form>
+        <h5>Account details</h5>
+        <dl class="row mb-4">
+          <dt class="col-sm-4">Email</dt><dd class="col-sm-8">{{ user.email }}</dd>
+          <dt class="col-sm-4">Mobile</dt><dd class="col-sm-8">{{ user.mobile }}</dd>
+          <dt class="col-sm-4">Account status</dt><dd class="col-sm-8">{{ "Active" if user.active else "Inactive" }}</dd>
+          <dt class="col-sm-4">Member since</dt><dd class="col-sm-8">{{ user.created_at.strftime("%d %b %Y") if user.created_at else "-" }}</dd>
+        </dl>
+
+        {% if user.role == "farmer" and user.farmer %}
+          <h5>Farmer details</h5>
+          <dl class="row mb-0">
+            <dt class="col-sm-4">Farmer ID</dt><dd class="col-sm-8">{{ user.farmer.id }}</dd>
+            <dt class="col-sm-4">Address</dt><dd class="col-sm-8">{{ user.farmer.address }}</dd>
+            <dt class="col-sm-4">Village</dt><dd class="col-sm-8">{{ user.farmer.village }}</dd>
+            <dt class="col-sm-4">Taluk</dt><dd class="col-sm-8">{{ user.farmer.taluk }}</dd>
+            <dt class="col-sm-4">District / State</dt><dd class="col-sm-8">{{ user.farmer.district }}, {{ user.farmer.state }}</dd>
+            <dt class="col-sm-4">Farmer category</dt><dd class="col-sm-8">{{ user.farmer.category or "-" }}</dd>
+            <dt class="col-sm-4">Aadhaar</dt><dd class="col-sm-8">{{ user.farmer.aadhaar_masked or "Not provided" }}</dd>
+          </dl>
+        {% elif user.role == "doctor" and user.doctor %}
+          <h5>Veterinary doctor details</h5>
+          <dl class="row mb-0">
+            <dt class="col-sm-4">Registration number</dt><dd class="col-sm-8">{{ user.doctor.registration_number }}</dd>
+            <dt class="col-sm-4">Qualification</dt><dd class="col-sm-8">{{ user.doctor.qualification or "-" }}</dd>
+            <dt class="col-sm-4">Working location</dt><dd class="col-sm-8">{{ user.doctor.working_location or "-" }}</dd>
+            <dt class="col-sm-4">Assigned district</dt><dd class="col-sm-8">{{ user.doctor.assigned_district or "-" }}</dd>
+          </dl>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card"><div class="card-body"><h2>Insurance Application</h2>
+<form method="post" class="row g-3">
+  <div class="col-md-6"><label class="form-label">Registered animal</label><select class="form-select" name="animal_id" required>{% for animal in animals %}<option value="{{ animal.id }}">{{ animal.animal_id }} — {{ animal.animal_type }}</option>{% endfor %}</select></div>
+  <div class="col-md-6"><label class="form-label">Insurance policy</label><select class="form-select" name="policy_id" id="policy" required>{% for policy in policies %}<option value="{{ policy.id }}" data-premium="{{ policy.premium_amount }}" data-cover="{{ policy.coverage_amount }}">{{ policy.name }} — Coverage ₹{{ "{:,.0f}".format(policy.coverage_amount) }}</option>{% endfor %}</select></div>
+  <div class="col-md-4"><label class="form-label">Recorded subsidy amount</label><input class="form-control" name="subsidy_amount" id="subsidy" type="number" min="0" step="0.01" value="0"></div>
+  <div class="col-md-4"><label class="form-label">Premium</label><input class="form-control" id="premium" readonly></div>
+  <div class="col-md-4"><label class="form-label">Estimated payable premium</label><input class="form-control" id="payable" readonly></div>
+  <div class="col-12"><button class="btn btn-success">Submit Application</button></div>
+</form></div></div>
+{% endblock %}
+{% block scripts %}
+<script>
+function calculate(){
+ const o=document.querySelector('#policy option:checked'), premium=Number(o.dataset.premium||0), subsidy=Number(document.getElementById('subsidy').value||0);
+ document.getElementById('premium').value='₹'+premium.toLocaleString('en-IN');
+ document.getElementById('payable').value='₹'+Math.max(premium-subsidy,0).toLocaleString('en-IN');
+} document.getElementById('subsidy').addEventListener('input',calculate);document.getElementById('policy').addEventListener('change',calculate);calculate();
+</script>
+{% endblock %}
